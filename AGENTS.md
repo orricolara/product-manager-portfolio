@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio content (profile, metrics, case studies, roles, skills) lives in `src/data/portfolio.ts`; pages only render it. Why: the owner's content changes often and must be editable in one place.
+- Each case study is a page at `/work/$slug`; home sections (work, experience, skills, contact) are hash anchors on `/`. Why: case studies need their own shareable URLs.
+- Single dark theme defined on `:root` in `src/styles.css`; no light mode toggle. Why: one deliberate look.
