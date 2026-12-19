@@ -24,6 +24,8 @@ export type Role = {
   company: string;
   period: string;
   highlights: string[];
+  // Slug of the case study this role opens, when it has one.
+  caseStudySlug?: string;
 };
 
 export const profile = {
@@ -164,6 +166,7 @@ export const experience: Role[] = [
   {
     title: "Product Manager, AI Productivity",
     company: "Freelance @ Malt",
+    caseStudySlug: "ai-productivity-freelance",
     period: "May 2026 – Present",
     highlights: [
       "Help B2B companies improve sign-up and conversion funnels by auditing workflows, spotting gaps and integrating AI",
@@ -174,6 +177,7 @@ export const experience: Role[] = [
   {
     title: "Product Manager, Courier Scheduling",
     company: "Just Eat Takeaway",
+    caseStudySlug: "courier-scheduling",
     period: "Feb 2024 – Apr 2026",
     highlights: [
       "Owned three internal tools for courier logistics and operations in 7 European countries",
@@ -184,6 +188,7 @@ export const experience: Role[] = [
   {
     title: "Product Manager, AI-powered 3D Configurators",
     company: "Salsita Software",
+    caseStudySlug: "ai-3d-configurators",
     period: "Nov 2022 – Nov 2023",
     highlights: [
       "Led 0-to-1 product work on LLM-based Conversational Configurators for high-end furniture e-commerce",
@@ -194,6 +199,7 @@ export const experience: Role[] = [
   {
     title: "Product Manager, Automated Sales Tool & B2B Corporate Offers Configurators",
     company: "Urban Sports Club",
+    caseStudySlug: "automated-sales-tool",
     period: "Oct 2021 – Nov 2022",
     highlights: [
       "Built the Automated Sales Tool from scratch for self-serve B2B onboarding",
@@ -251,4 +257,17 @@ export const sideProject = {
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((study) => study.slug === slug);
+}
+
+// The case studies before and after this one, looping at both ends.
+export function getAdjacentCaseStudies(
+  slug: string,
+): { previous: CaseStudy; next: CaseStudy } | undefined {
+  const index = caseStudies.findIndex((study) => study.slug === slug);
+  const total = caseStudies.length;
+  if (index === -1 || total < 2) return undefined;
+  const previous = caseStudies[(index - 1 + total) % total];
+  const next = caseStudies[(index + 1) % total];
+  if (!previous || !next) return undefined;
+  return { previous, next };
 }

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { profile } from "@/data/portfolio";
 
 const links = [
-  { hash: "work", label: "Work" },
+  { hash: "work", label: "Case studies" },
   { hash: "experience", label: "Experience" },
   { hash: "skills", label: "Skills" },
 ] as const;

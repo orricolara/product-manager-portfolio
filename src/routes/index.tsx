@@ -104,6 +104,8 @@ function Index() {
                 key={study.slug}
                 to="/work/$slug"
                 params={{ slug: study.slug }}
+                target="_blank"
+                rel="noreferrer"
                 className="group grid gap-6 rounded-md border border-border bg-card p-6 transition-colors hover:border-primary/60 sm:p-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-10"
               >
                 <span className="font-mono text-xs text-muted-foreground">
@@ -155,29 +157,52 @@ function Index() {
             Where I've worked and what I was responsible for.
           </h2>
           <ol className="mt-12 divide-y divide-border border-y border-border">
-            {experience.map((role) => (
-              <li
-                key={`${role.company}-${role.title}`}
-                className="grid gap-4 py-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10"
-              >
-                <div className="font-mono text-xs text-muted-foreground">
-                  <p className="text-foreground">{role.period}</p>
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-display text-xl font-medium tracking-tight">
-                    {role.title} <span className="text-muted-foreground">· {role.company}</span>
-                  </h3>
-                  <ul className="mt-4 space-y-2 text-sm">
-                    {role.highlights.map((item) => (
-                      <li key={item} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
-                        <span className="mt-2 size-1.5 rounded-full bg-primary" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
+            {experience.map((role) => {
+              const layout = "grid gap-4 py-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10";
+              const content = (
+                <>
+                  <div className="font-mono text-xs text-muted-foreground">
+                    <p className="text-foreground">{role.period}</p>
+                    {role.caseStudySlug ? (
+                      <p className="mt-3 inline-flex items-center gap-1 transition-colors group-hover:text-primary">
+                        Read case study
+                        <ArrowUpRight className="size-3.5" />
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-xl font-medium tracking-tight transition-colors group-hover:text-primary">
+                      {role.title} <span className="text-muted-foreground">· {role.company}</span>
+                    </h3>
+                    <ul className="mt-4 space-y-2 text-sm">
+                      {role.highlights.map((item) => (
+                        <li key={item} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+                          <span className="mt-2 size-1.5 rounded-full bg-primary" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </>
+              );
+              return (
+                <li key={`${role.company}-${role.title}`}>
+                  {role.caseStudySlug ? (
+                    <Link
+                      to="/work/$slug"
+                      params={{ slug: role.caseStudySlug }}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`group -mx-4 rounded-md px-4 transition-colors hover:bg-card ${layout}`}
+                    >
+                      {content}
+                    </Link>
+                  ) : (
+                    <div className={layout}>{content}</div>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>

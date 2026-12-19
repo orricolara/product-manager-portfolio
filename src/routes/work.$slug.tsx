@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { caseStudies, getCaseStudy, profile } from "@/data/portfolio";
+import { getAdjacentCaseStudies, getCaseStudy, profile } from "@/data/portfolio";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -70,8 +70,7 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
 
 function CaseStudyPage() {
   const { study } = Route.useLoaderData();
-  const index = caseStudies.findIndex((item) => item.slug === study.slug);
-  const next = caseStudies[(index + 1) % caseStudies.length];
+  const adjacent = getAdjacentCaseStudies(study.slug);
 
   return (
     <main>
@@ -136,24 +135,41 @@ function CaseStudyPage() {
         </Block>
       </div>
 
-      {next && next.slug !== study.slug ? (
-        <div className="border-t border-border">
-          <Link
-            to="/work/$slug"
-            params={{ slug: next.slug }}
-            className="group mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-5 py-12 sm:px-8"
-          >
-            <div className="min-w-0">
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Next case study
-              </p>
-              <p className="mt-3 font-display text-2xl font-medium tracking-tight transition-colors group-hover:text-primary">
-                {next.title}
-              </p>
-            </div>
-            <ArrowRight className="size-6 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
-          </Link>
-        </div>
+      {adjacent ? (
+        <nav aria-label="Case studies" className="border-t border-border">
+          <div className="mx-auto grid max-w-5xl gap-px bg-border sm:grid-cols-2">
+            <Link
+              to="/work/$slug"
+              params={{ slug: adjacent.previous.slug }}
+              className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 bg-background px-5 py-10 sm:px-8 sm:py-12"
+            >
+              <ArrowLeft className="size-6 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+              <div className="min-w-0">
+                <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                  Previous · {adjacent.previous.company}
+                </p>
+                <p className="mt-3 font-display text-lg font-medium tracking-tight transition-colors group-hover:text-primary sm:text-xl">
+                  {adjacent.previous.title}
+                </p>
+              </div>
+            </Link>
+            <Link
+              to="/work/$slug"
+              params={{ slug: adjacent.next.slug }}
+              className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-5 bg-background px-5 py-10 sm:px-8 sm:py-12 sm:text-right"
+            >
+              <div className="min-w-0">
+                <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                  Next · {adjacent.next.company}
+                </p>
+                <p className="mt-3 font-display text-lg font-medium tracking-tight transition-colors group-hover:text-primary sm:text-xl">
+                  {adjacent.next.title}
+                </p>
+              </div>
+              <ArrowRight className="size-6 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+            </Link>
+          </div>
+        </nav>
       ) : null}
     </main>
   );
