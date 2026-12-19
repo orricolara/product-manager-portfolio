@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Product Manager Portfolio
+
+Hi, 
+i am a Product Manager, i am in the process of looking for a job, and i need to build my online portfolio / website. The goal of this project is to gather all my previous work experiences, case studies, highlighting my role, my responsibilities, and my impact. 
+could you please act as if you were an agency in charge of building my website, and ask me follow up questions that are going to be needed for you to work better ?
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/59236e83-1d96-5364-8d45-50d24e090232).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
