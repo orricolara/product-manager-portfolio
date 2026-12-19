@@ -1,5 +1,6 @@
 // All portfolio content lives here. Pages render from this file only.
-// Source: the owner's resume. Do not add facts or numbers that are not in it.
+// Source: the owner's resume, plus the problem and trade-off narratives she approved.
+// Do not add facts or numbers she has not provided or approved.
 import resume from "@/assets/resume.asset.json";
 
 export type Metric = { value: string; label: string };
@@ -17,6 +18,10 @@ export type CaseStudy = {
   responsibilities: string[];
   outcomes: string[];
   impact: Metric[];
+  // The situation before the work started, one paragraph per entry.
+  problem: string[];
+  strategy: string;
+  tradeoffs: { title: string; detail: string }[];
 };
 
 export type Role = {
@@ -46,7 +51,7 @@ export const headlineMetrics: Metric[] = [
   { value: "10+", label: "years across startups, scale-ups and corporates" },
   { value: "80%", label: "forecasting and planning automation reached at Just Eat Takeaway" },
   { value: "100%", label: "of SMEs onboarded self-serve at Urban Sports Club" },
-  { value: "7", label: "European countries served by my courier tools" },
+  { value: "14", label: "European countries served by my courier tools" },
 ];
 
 // Newest first.
@@ -77,10 +82,33 @@ export const caseStudies: CaseStudy[] = [
       { value: "Agentic", label: "drop-off analysis workflows" },
       { value: "Before / after", label: "KPI tracking on every change" },
     ],
+    problem: [
+      "B2B SaaS onboarding funnels frequently suffer from silent drop-offs due to complex qualification forms, mismatched buyer expectations and fragmented analytics.",
+      "Traditional funnel audits require weeks of manual data pulling, session replay reviews and guesswork, by which time market dynamics and user behaviour have already shifted.",
+    ],
+    strategy:
+      "Rather than relying on sporadic manual audits or black-box automated scripts, I built semi-autonomous agentic workflows that continuously inspect user friction points.",
+    tradeoffs: [
+      {
+        title: "Human-in-the-loop validation",
+        detail:
+          "Instead of letting agents push untested live UI tweaks, workflows surface synthesised drop-off hypotheses with recommended variants for human review and sign-off.",
+      },
+      {
+        title: "Rigorous pre/post measurement",
+        detail:
+          "Every AI-driven intervention is paired with baseline and post-launch KPI tracking (activation, drop-off, guardrails), so each change is backed by data rather than deploying AI for its own sake.",
+      },
+      {
+        title: "Low-overhead tooling (n8n and LLM APIs)",
+        detail:
+          "Prioritised lightweight, embeddable agentic pipelines that integrate directly into existing client stacks without requiring heavy infrastructure migrations.",
+      },
+    ],
   },
   {
     slug: "courier-scheduling",
-    title: "Automating courier forecasting and shift planning in 7 countries",
+    title: "Automating courier forecasting and shift planning in 14 countries",
     company: "Just Eat Takeaway",
     period: "Feb 2024 – Apr 2026",
     role: "Product Manager, Courier Scheduling",
@@ -89,7 +117,7 @@ export const caseStudies: CaseStudy[] = [
     headline: { value: "80%", label: "automation rate reached" },
     tags: ["Logistics", "Internal tools", "Automation"],
     scope:
-      "Three internal tools for courier logistics and operations: the Forecasting Tool, the Shift Planning Tool and the City Configurator. Together they cover the journey from demand forecasting to shift planning in 7 European countries.",
+      "Three internal tools for courier logistics and operations: the Forecasting Tool, the Shift Planning Tool and the City Configurator. Together they cover the journey from demand forecasting to shift planning in 14 European countries.",
     responsibilities: [
       "Owned the Forecasting Tool, the Shift Planning Tool and the City Configurator",
       "Accountable for over- and understaffing, idle time and courier utilisation KPIs",
@@ -103,7 +131,30 @@ export const caseStudies: CaseStudy[] = [
     impact: [
       { value: "80%", label: "forecasting and planning automation, target reached" },
       { value: "+1", label: "delivery per courier shift" },
-      { value: "7", label: "European countries" },
+      { value: "14", label: "European countries" },
+    ],
+    problem: [
+      "Operating across 14 European markets meant managing thousands of couriers under wildly differing country-specific labour laws, union agreements and localised demand patterns.",
+      "Shift planners and city operations managers were spending hundreds of manual hours every week reconciling spreadsheets, absence data and static forecasts. This manual process led to frequent overstaffing during quiet windows (driving up idle labour costs) and understaffing during peak demand spikes (hurting delivery times and customer satisfaction).",
+    ],
+    strategy:
+      "Rather than attempting to build one monolithic automated scheduler for all 14 countries, I decoupled the operational suite into three specialised tools: Forecasting, Shift Planning and the City Configurator.",
+    tradeoffs: [
+      {
+        title: "Configuration over hardcoding",
+        detail:
+          "Instead of building custom logic per country, we built the City Configurator with Courier HR. This empowered local operations teams to maintain their own compliance guardrails and absence rules across all 14 markets without requiring continuous engineering releases.",
+      },
+      {
+        title: "Human-in-the-loop vs. full black-box automation",
+        detail:
+          "Total automation met initial resistance from seasoned city dispatchers. We intentionally designed the tools to present automated shift suggestions with transparent confidence scoring and manual override options, establishing dispatcher trust before locking in automated bulk scheduling.",
+      },
+      {
+        title: "Deep systems integration first",
+        detail:
+          "Prioritised bi-directional synchronisation with Salesforce and internal absence systems early, ensuring automation was fuelled by clean, real-time worker availability.",
+      },
     ],
   },
   {
@@ -132,6 +183,29 @@ export const caseStudies: CaseStudy[] = [
       { value: "3", label: "paying B2B pilot clients" },
       { value: "3", label: "markets: France, the US and Germany" },
     ],
+    problem: [
+      "High-end furniture e-commerce involves highly complex, customisable products (materials, dimensions, modular configurations) with millions of possible SKU permutations.",
+      "Traditional 3D configurators relied on rigid, click-heavy parametric menus that overwhelmed buyers, resulting in high funnel abandonment. On the manufacturer side, maintaining rule engines for complex custom catalogues required heavy manual engineering for every new product line.",
+    ],
+    strategy:
+      "As the 0-to-1 PM partnering directly with the CEO, I led the concept from initial vision to paying B2B pilots in France, Germany and the US.",
+    tradeoffs: [
+      {
+        title: "Conversational guidance vs. raw form fillers",
+        detail:
+          "Introduced an LLM-driven natural language assistant that translates loose customer intent (“I need a modular sofa for a narrow apartment with pet-friendly fabric”) into valid 3D parametric constraints.",
+      },
+      {
+        title: "Strict guardrails over hallucinatory freedom",
+        detail:
+          "Furniture manufacturers cannot sell non-producible configurations. We constrained the LLM to only query validated design rules and catalogue APIs, completely eliminating invalid permutations.",
+      },
+      {
+        title: "Targeting high-value pilot markets early",
+        detail:
+          "Focused discovery and pilot recruitment on bespoke manufacturers in three distinct markets (France, the US and Germany) to validate cross-border willingness to pay before scaling product complexity.",
+      },
+    ],
   },
   {
     slug: "automated-sales-tool",
@@ -159,6 +233,29 @@ export const caseStudies: CaseStudy[] = [
       { value: "0", label: "sales interactions needed for SMEs" },
       { value: "0–50", label: "employees: the company size served self-serve" },
     ],
+    problem: [
+      "Urban Sports Club's B2B corporate fitness programme was experiencing explosive inbound interest, but every inbound lead, from a 10-person startup to a 5,000-person enterprise, required high-touch intervention from the internal sales team.",
+      "Sales reps were overwhelmed answering basic tier questions, custom-quoting small contracts and chasing paperwork for small companies (0–50 employees). This created massive lead backlogs, slow time-to-onboard for willing buyers, and distracted senior account executives from closing high-margin enterprise accounts.",
+    ],
+    strategy:
+      "To eliminate the bottleneck, I set out to build the Automated Sales Tool (AST) from zero to one, transforming a lengthy sales cycle into a frictionless, self-serve sign-up and configuration funnel.",
+    tradeoffs: [
+      {
+        title: "Ruthless segmentation (0–50 vs. enterprise)",
+        detail:
+          "Accepted that high-touch custom negotiations belong to enterprise deals, while standardising pricing tiers and contract terms exclusively for SMEs to allow 100% autonomous checkout.",
+      },
+      {
+        title: "Co-designing with Sales, not in isolation",
+        detail:
+          "Shadowed sales reps and ran weekly usability tests with the team to identify their most repetitive objection-handling scripts, translating those answers directly into interactive UI configurators.",
+      },
+      {
+        title: "Simplicity over flexibility",
+        detail:
+          "Resisted requests for endless custom discount configurations, launching an MVP focused on rapid checkout and automated contract generation.",
+      },
+    ],
   },
 ];
 
@@ -180,7 +277,7 @@ export const experience: Role[] = [
     caseStudySlug: "courier-scheduling",
     period: "Feb 2024 – Apr 2026",
     highlights: [
-      "Owned three internal tools for courier logistics and operations in 7 European countries",
+      "Owned three internal tools for courier logistics and operations in 14 European countries",
       "Reached the 80% forecasting and planning automation target",
       "Increased courier utilisation by one extra delivery per shift",
     ],

@@ -105,6 +105,14 @@ function CaseStudyPage() {
       </header>
 
       <div className="mx-auto max-w-5xl px-5 py-6 sm:px-8">
+        <Block label="The problem">
+          <div className="max-w-2xl space-y-4 leading-relaxed">
+            {study.problem.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </Block>
+
         <Block label="My role">
           <p className="font-display text-xl font-medium tracking-tight">{study.role}</p>
           <ul className="mt-5 space-y-3 text-sm leading-relaxed">
@@ -119,6 +127,30 @@ function CaseStudyPage() {
 
         <Block label="Scope">
           <p className="max-w-2xl leading-relaxed text-muted-foreground">{study.scope}</p>
+        </Block>
+
+        <Block label="Strategy & trade-offs">
+          <p className="max-w-2xl text-lg leading-relaxed">{study.strategy}</p>
+          <ol className="mt-8 grid gap-px overflow-hidden rounded-md border border-border bg-border">
+            {study.tradeoffs.map((tradeoff, index) => (
+              <li
+                key={tradeoff.title}
+                className="grid grid-cols-[auto_minmax(0,1fr)] gap-5 bg-card p-6"
+              >
+                <span className="font-mono text-sm text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-display text-lg font-medium tracking-tight">
+                    {tradeoff.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {tradeoff.detail}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Block>
 
         <Block label="Impact">
