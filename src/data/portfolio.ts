@@ -46,6 +46,7 @@ export const profile = {
   email: "orricolara@gmail.com",
   linkedin: "https://www.linkedin.com/in/laraorrico",
   resumeUrl: "/Lara-Orrico-Resume.pdf",
+  photo: "/lara-orrico.jpg",
 };
 
 // Newest first.

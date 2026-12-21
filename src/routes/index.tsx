@@ -1,12 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Download, Mail, Linkedin } from "lucide-react";
-import {
-  caseStudies,
-  experience,
-  profile,
-  sideProject,
-  skillGroups,
-} from "@/data/portfolio";
+import { caseStudies, experience, profile, sideProject, skillGroups } from "@/data/portfolio";
 
 const title = `${profile.name} — ${profile.title}`;
 const description =
@@ -42,42 +36,50 @@ function Index() {
   return (
     <main>
       <section className="bg-grid border-b border-border">
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">
-            {profile.location} · {profile.availability}
-          </p>
-          <h1 className="mt-6 max-w-4xl font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            {profile.tagline}
-          </h1>
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {profile.intro}
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              to="/"
-              hash="work"
-              className="inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              See case studies
-              <ArrowUpRight className="size-4" />
-            </Link>
-            <Link
-              to="/"
-              hash="contact"
-              className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-            >
-              Get in touch
-            </Link>
-            <a
-              href={profile.resumeUrl}
-              download
-              className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-            >
-              <Download className="size-4" />
-              Download CV
-            </a>
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14">
+          <img
+            src={profile.photo}
+            alt={`Portrait of ${profile.name}`}
+            width={640}
+            height={640}
+            className="size-28 rounded-md border border-border object-cover sm:size-36 lg:col-start-2 lg:row-start-1 lg:mt-12 lg:size-64 xl:size-72"
+          />
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+            <p className="font-mono text-xs uppercase tracking-widest text-primary">
+              {profile.location} · {profile.availability}
+            </p>
+            <h1 className="mt-6 max-w-4xl font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+              {profile.tagline}
+            </h1>
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {profile.intro}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link
+                to="/"
+                hash="work"
+                className="inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                See case studies
+                <ArrowUpRight className="size-4" />
+              </Link>
+              <Link
+                to="/"
+                hash="contact"
+                className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+              >
+                Get in touch
+              </Link>
+              <a
+                href={profile.resumeUrl}
+                download
+                className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+              >
+                <Download className="size-4" />
+                Download CV
+              </a>
+            </div>
           </div>
-
         </div>
       </section>
 
