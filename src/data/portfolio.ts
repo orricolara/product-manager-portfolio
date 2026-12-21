@@ -1,7 +1,6 @@
 // All portfolio content lives here. Pages render from this file only.
 // Source: the owner's resume, plus the problem and trade-off narratives she approved.
 // Do not add facts or numbers she has not provided or approved.
-import resume from "@/assets/resume.asset.json";
 
 export type Metric = { value: string; label: string };
 
@@ -44,7 +43,7 @@ export const profile = {
   availability: "Open to Product Manager roles",
   email: "orricolara@gmail.com",
   linkedin: "https://www.linkedin.com/in/laraorrico",
-  resumeUrl: resume.url,
+  resumeUrl: "/Lara-Orrico-Resume.pdf",
 };
 
 export const headlineMetrics: Metric[] = [
