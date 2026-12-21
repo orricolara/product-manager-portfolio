@@ -8,6 +8,8 @@ export type CaseStudy = {
   slug: string;
   title: string;
   company: string;
+  // Company logo, served from public/logos.
+  logo: string;
   period: string;
   role: string;
   summary: string;
@@ -46,27 +48,21 @@ export const profile = {
   resumeUrl: "/Lara-Orrico-Resume.pdf",
 };
 
-export const headlineMetrics: Metric[] = [
-  { value: "10+", label: "years across startups, scale-ups and corporates" },
-  { value: "80%", label: "forecasting and planning automation reached at Just Eat Takeaway" },
-  { value: "100%", label: "of SMEs onboarded self-serve at Urban Sports Club" },
-  { value: "14", label: "European countries served by my courier tools" },
-];
-
 // Newest first.
 export const caseStudies: CaseStudy[] = [
   {
     slug: "ai-productivity-freelance",
-    title: "Improving B2B sign-up and conversion funnels with AI",
+    title: "Improving sign-up and conversion funnels with AI",
     company: "Freelance @ Malt",
+    logo: "/logos/malt.png",
     period: "May 2026 – Present",
     role: "Product Manager, AI Productivity",
     summary:
-      "I help B2B companies improve their sign-up and conversion funnels by auditing workflows, spotting gaps and integrating AI.",
+      "I help solo entrepreneurs and early-stage startups improve their sign-up and conversion funnels by auditing workflows, spotting gaps and integrating AI.",
     headline: { value: "AI", label: "agentic funnel analysis" },
-    tags: ["AI", "B2B", "Conversion"],
+    tags: ["AI", "Startups", "Conversion"],
     scope:
-      "Freelance work with B2B companies on their sign-up and conversion funnels, from the first audit to measuring the effect of each change.",
+      "Freelance work with solo entrepreneurs and early-stage startups on their sign-up and conversion funnels, from the first audit to measuring the effect of each change.",
     responsibilities: [
       "Audit workflows, spot gaps and integrate AI where it helps",
       "Build agentic workflows that analyse drop-off, with human-in-the-loop review and approval",
@@ -77,12 +73,12 @@ export const caseStudies: CaseStudy[] = [
       "Drop-off analysis runs through agentic workflows, with a person reviewing and approving the results",
     ],
     impact: [
-      { value: "B2B", label: "sign-up and conversion funnels" },
+      { value: "Startups", label: "and solo entrepreneurs: sign-up and conversion funnels" },
       { value: "Agentic", label: "drop-off analysis workflows" },
       { value: "Before / after", label: "KPI tracking on every change" },
     ],
     problem: [
-      "B2B SaaS onboarding funnels frequently suffer from silent drop-offs due to complex qualification forms, mismatched buyer expectations and fragmented analytics.",
+      "Onboarding funnels at early-stage startups frequently suffer from silent drop-offs due to complex qualification forms, mismatched buyer expectations and fragmented analytics.",
       "Traditional funnel audits require weeks of manual data pulling, session replay reviews and guesswork, by which time market dynamics and user behaviour have already shifted.",
     ],
     strategy:
@@ -109,6 +105,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "courier-scheduling",
     title: "Automating courier forecasting and shift planning in 14 countries",
     company: "Just Eat Takeaway",
+    logo: "/logos/just-eat-takeaway.png",
     period: "Feb 2024 – Apr 2026",
     role: "Product Manager, Courier Scheduling",
     summary:
@@ -160,6 +157,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "fixed-shifts",
     title: "Fixed Shifts: making courier schedules predictable",
     company: "Just Eat Takeaway",
+    logo: "/logos/just-eat-takeaway.png",
     period: "2024 – 2026",
     role: "Product Manager, Courier Scheduling",
     summary:
@@ -212,6 +210,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "ai-3d-configurators",
     title: "Taking an LLM-based furniture configurator from zero to paying pilots",
     company: "Salsita Software",
+    logo: "/logos/salsita.png",
     period: "Nov 2022 – Nov 2023",
     role: "Product Manager, AI-powered 3D Configurators",
     summary:
@@ -262,6 +261,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "automated-sales-tool",
     title: "Building a self-serve sales tool that onboarded 100% of SMEs",
     company: "Urban Sports Club",
+    logo: "/logos/urban-sports-club.svg",
     period: "Oct 2021 – Nov 2022",
     role: "Product Manager, Automated Sales Tool & B2B Corporate Offers Configurators",
     summary:
@@ -317,7 +317,7 @@ export const experience: Role[] = [
     caseStudySlug: "ai-productivity-freelance",
     period: "May 2026 – Present",
     highlights: [
-      "Help B2B companies improve sign-up and conversion funnels by auditing workflows, spotting gaps and integrating AI",
+      "Help solo entrepreneurs and early-stage startups improve sign-up and conversion funnels by auditing workflows, spotting gaps and integrating AI",
       "Build agentic workflows that analyse drop-off, with human-in-the-loop review and approval",
       "Set up tracking and KPI dashboards for conversion, activation, drop-off and guardrails, before and after each change",
     ],

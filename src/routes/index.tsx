@@ -3,7 +3,6 @@ import { ArrowUpRight, Download, Mail, Linkedin } from "lucide-react";
 import {
   caseStudies,
   experience,
-  headlineMetrics,
   profile,
   sideProject,
   skillGroups,
@@ -79,16 +78,6 @@ function Index() {
             </a>
           </div>
 
-          <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-4">
-            {headlineMetrics.map((metric) => (
-              <div key={metric.label} className="bg-card p-5 sm:p-6">
-                <dd className="font-mono text-2xl font-medium text-primary sm:text-3xl">
-                  {metric.value}
-                </dd>
-                <dt className="mt-2 text-sm text-muted-foreground">{metric.label}</dt>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
@@ -108,9 +97,19 @@ function Index() {
                 rel="noreferrer"
                 className="group grid gap-6 rounded-md border border-border bg-card p-6 transition-colors hover:border-primary/60 sm:p-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-10"
               >
-                <span className="font-mono text-xs text-muted-foreground">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                <div className="flex items-center gap-4 lg:flex-col lg:gap-3">
+                  <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
+                    <img
+                      src={study.logo}
+                      alt={`${study.company} logo`}
+                      className="size-full object-contain"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
                 <div className="min-w-0">
                   <p className="font-mono text-xs text-muted-foreground">
                     {study.company} · {study.role} · {study.period}
