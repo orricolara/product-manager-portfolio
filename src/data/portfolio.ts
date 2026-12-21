@@ -158,6 +158,58 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "fixed-shifts",
+    title: "Fixed Shifts: making courier schedules predictable",
+    company: "Just Eat Takeaway",
+    period: "2024 – 2026",
+    role: "Product Manager, Courier Scheduling",
+    summary:
+      "I built fixed shifts into our planning tool with Courier HR, moving most of the courier fleet onto stable, compliant schedules.",
+    headline: { value: "70–75%", label: "of couriers on fixed shifts, up from 20%" },
+    tags: ["Logistics", "Compliance", "Rollout"],
+    scope:
+      "Fixed Shifts, offered to couriers as a contract option. Courier HR and Ops owned the contract offer, recruiting, hiring and day-to-day operations. I owned the product side in the Shift Planning Tool, working with Courier HR, Ops and integration teams.",
+    responsibilities: [
+      "Built fixed-shift templates in the Shift Planning Tool",
+      "Designed recurring patterns that enforce labour rules, such as a maximum of 2 Sundays a month",
+      "Integrated with Salesforce so contract data sets each courier's fixed shifts",
+      "Owned the rollout, the onboarding flow and training for HR and Ops",
+    ],
+    outcomes: [
+      "Couriers on fixed shifts grew from 20% to 70–75% globally",
+      "Together with forecasting automation, courier utilisation rose by one extra delivery per shift",
+      "Over- and understaffing went down",
+    ],
+    impact: [
+      { value: "20% → 70–75%", label: "couriers on fixed shifts, globally" },
+      { value: "+1", label: "delivery per shift, together with forecasting automation" },
+      { value: "Max 2", label: "Sundays a month, enforced automatically by the tool" },
+    ],
+    problem: [
+      "Couriers submitted new availability every week, and the shift plan was built mainly on it. The result was recurring over- and understaffing against forecast demand, and high no-show rates.",
+      "With each courier hour costing roughly €16–18 fully loaded (an estimate for Germany), small staffing errors added up across cities.",
+    ],
+    strategy:
+      "Rather than changing only the tool, we changed the employee process first: Fixed Shifts became a contract option, and I built it into the Shift Planning Tool as recurring templates with labour rules checked automatically. We piloted in Germany, then rolled out to mid-size markets where impact was measurable, then to the remaining countries once results held up.",
+    tradeoffs: [
+      {
+        title: "Courier flexibility vs. planning predictability",
+        detail:
+          "Couriers value choosing when they work, week by week; the business needs stable coverage that matches forecast demand. We made fixed shifts optional but incentivised at the hiring stage, so new couriers chose them and existing couriers kept their flexibility.",
+      },
+      {
+        title: "Compliance as product logic",
+        detail:
+          "Labour rules were built into the shift patterns instead of being left to manual checks. A shift that would break a rule, such as a courier's 3rd Sunday in a month, is blocked until a planner reassigns it.",
+      },
+      {
+        title: "Phase by measurability",
+        detail:
+          "We started with a pilot in Germany to validate the shift logic, compliance patterns and HR process end to end, then moved to mid-size markets with enough order volume to measure impact before the wider rollout.",
+      },
+    ],
+  },
+  {
     slug: "ai-3d-configurators",
     title: "Taking an LLM-based furniture configurator from zero to paying pilots",
     company: "Salsita Software",
