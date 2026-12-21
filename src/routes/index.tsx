@@ -48,7 +48,7 @@ function Index() {
             <p className="font-mono text-xs uppercase tracking-widest text-primary">
               {profile.location} · {profile.availability}
             </p>
-            <h1 className="mt-6 max-w-4xl font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 max-w-4xl font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-[3.5rem] xl:text-7xl">
               {profile.tagline}
             </h1>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
